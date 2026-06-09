@@ -1,0 +1,148 @@
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+.app{display:flex;height:600px;background:var(--color-background-tertiary);border-radius:var(--border-radius-lg);overflow:hidden;border:0.5px solid var(--color-border-tertiary)}
+.sidebar{width:200px;background:var(--color-background-primary);border-right:0.5px solid var(--color-border-tertiary);display:flex;flex-direction:column;flex-shrink:0}
+.logo{padding:16px;font-size:13px;font-weight:500;color:var(--color-text-primary);border-bottom:0.5px solid var(--color-border-tertiary);display:flex;align-items:center;gap:8px}
+.logo-dot{width:8px;height:8px;border-radius:50%;background:#1B6CA8}
+.nav-item{display:flex;align-items:center;gap:10px;padding:10px 16px;font-size:13px;color:var(--color-text-secondary);cursor:pointer;border-left:2px solid transparent}
+.nav-item.active{color:#1B6CA8;border-left:2px solid #1B6CA8;background:var(--color-background-secondary)}
+.nav-item i{font-size:16px}
+.badge{background:#F59E0B;color:#fff;font-size:10px;padding:1px 6px;border-radius:8px;margin-left:auto}
+.badge-red{background:#EF4444}
+.main{flex:1;display:flex;flex-direction:column;overflow:hidden}
+.toolbar{padding:14px 20px;border-bottom:0.5px solid var(--color-border-tertiary);display:flex;align-items:center;gap:12px;background:var(--color-background-primary)}
+.page-title{font-size:15px;font-weight:500;color:var(--color-text-primary)}
+.sub{font-size:12px;color:var(--color-text-secondary)}
+.filter-bar{display:flex;gap:8px;margin-left:auto}
+.chip{font-size:12px;padding:4px 10px;border-radius:20px;border:0.5px solid var(--color-border-tertiary);cursor:pointer;background:var(--color-background-primary);color:var(--color-text-secondary)}
+.chip.active{background:#1B6CA8;color:#fff;border-color:#1B6CA8}
+.table-wrap{flex:1;overflow-y:auto}
+table{width:100%;border-collapse:collapse;font-size:13px}
+thead th{padding:9px 16px;text-align:left;font-size:11px;font-weight:500;color:var(--color-text-secondary);border-bottom:0.5px solid var(--color-border-tertiary);background:var(--color-background-secondary);position:sticky;top:0}
+tbody tr{border-bottom:0.5px solid var(--color-border-tertiary);cursor:pointer;background:var(--color-background-primary)}
+tbody tr:hover{background:var(--color-background-secondary)}
+tbody tr.selected{background:#EFF6FF}
+td{padding:10px 16px;color:var(--color-text-primary);vertical-align:middle}
+.risk-pill{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:500;padding:3px 8px;border-radius:12px}
+.risk-high{background:#FEE2E2;color:#991B1B}
+.risk-med{background:#FEF3C7;color:#92400E}
+.risk-chip-dot{width:7px;height:7px;border-radius:50%}
+.dot-high{background:#EF4444}
+.dot-med{background:#F59E0B}
+.action-btns{display:flex;gap:6px}
+.btn-sm{padding:4px 10px;border-radius:5px;font-size:11px;font-weight:500;cursor:pointer;border:0.5px solid var(--color-border-tertiary);background:var(--color-background-primary);color:var(--color-text-primary)}
+.btn-sm.block{background:#EF4444;color:#fff;border-color:#EF4444}
+.btn-sm.approve{background:#10B981;color:#fff;border-color:#10B981}
+.detail-panel{width:280px;border-left:0.5px solid var(--color-border-tertiary);background:var(--color-background-primary);overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:12px}
+.dp-title{font-size:13px;font-weight:500;color:var(--color-text-primary)}
+.dp-sub{font-size:11px;color:var(--color-text-secondary)}
+.dp-row{display:flex;justify-content:space-between;font-size:12px;padding:5px 0;border-bottom:0.5px solid var(--color-border-tertiary)}
+.dp-key{color:var(--color-text-secondary)}
+.dp-val{color:var(--color-text-primary);font-weight:500;text-align:right}
+.shap-mini{display:flex;flex-direction:column;gap:6px}
+.shap-r{display:flex;align-items:center;gap:6px;font-size:11px}
+.shap-l{flex:1;color:var(--color-text-primary);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.shap-b{height:7px;border-radius:3px}
+.shap-n{width:28px;text-align:right;flex-shrink:0}
+.stats-row{display:flex;gap:8px}
+.stat{flex:1;background:var(--color-background-secondary);border-radius:var(--border-radius-md);padding:8px;text-align:center}
+.stat-v{font-size:17px;font-weight:500;color:var(--color-text-primary)}
+.stat-l{font-size:10px;color:var(--color-text-secondary);margin-top:2px}
+</style>
+<div class="app" role="main" aria-label="Transaction review queue mockup">
+<div class="sidebar">
+  <div class="logo"><div class="logo-dot"></div>FraudGuard SME</div>
+  <div class="nav-item"><i class="ti ti-dashboard" aria-hidden="true"></i>Dashboard</div>
+  <div class="nav-item"><i class="ti ti-bell" aria-hidden="true"></i>Alerts<span class="badge badge-red">3</span></div>
+  <div class="nav-item active"><i class="ti ti-list" aria-hidden="true"></i>Review Queue<span class="badge">7</span></div>
+  <div class="nav-item"><i class="ti ti-chart-bar" aria-hidden="true"></i>Analytics</div>
+  <div class="nav-item"><i class="ti ti-settings" aria-hidden="true"></i>Thresholds</div>
+  <div style="flex:1"></div>
+  <div class="nav-item"><i class="ti ti-user" aria-hidden="true"></i>Account</div>
+</div>
+<div class="main">
+  <div class="toolbar">
+    <div>
+      <div class="page-title">Review Queue</div>
+      <div class="sub">7 transactions awaiting decision · Threshold: 0.45–0.75</div>
+    </div>
+    <div class="filter-bar">
+      <span class="chip active">All (7)</span>
+      <span class="chip">High risk (4)</span>
+      <span class="chip">Medium (3)</span>
+    </div>
+  </div>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Transaction ID</th>
+          <th>Amount</th>
+          <th>Customer</th>
+          <th>Risk Score ↓</th>
+          <th>Top signal</th>
+          <th>Time</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody id="queue-body"></tbody>
+    </table>
+  </div>
+</div>
+<div class="detail-panel" id="detail">
+  <div class="dp-title">Select a transaction</div>
+  <div class="dp-sub">Click any row to see details and SHAP explanation</div>
+</div>
+</div>
+<script>
+const txns=[
+  {id:"TXN-20484",amount:"$892.00",customer:"cust_9a1c3f",score:0.72,level:"high",signal:"New device + VPN IP",time:"4m ago",mcc:"Electronics",channel:"CNP",country:"RU vs US",device:"First-time",velocity:"3 in 1hr",shap:[["IP reputation (VPN)",78,"#EF4444","+0.24"],["Device (new)",65,"#EF4444","+0.20"],["IP/card mismatch",48,"#F97316","+0.15"]]},
+  {id:"TXN-20481",amount:"$445.50",customer:"cust_3d8b2a",score:0.68,level:"high",signal:"Velocity spike",time:"11m ago",mcc:"Gift cards",channel:"CNP",country:"US",device:"Known",velocity:"5 in 1hr",shap:[["Velocity (1hr)",82,"#EF4444","+0.28"],["MCC: gift cards",55,"#F97316","+0.16"],["Amt vs avg (2.1×)",40,"#FBBF24","+0.11"]]},
+  {id:"TXN-20479",amount:"$234.99",customer:"cust_7b4e1d",score:0.64,level:"high",signal:"Cross-merchant flag",time:"18m ago",mcc:"Travel",channel:"CNP",country:"US",device:"Known",velocity:"1 in 1hr",shap:[["Email in disputes (network)",70,"#EF4444","+0.22"],["Card seen 4 merchants",50,"#F97316","+0.14"],["Account age 2 days",38,"#FBBF24","+0.10"]]},
+  {id:"TXN-20476",amount:"$178.00",customer:"cust_2c5a9e",score:0.61,level:"high",signal:"Geo deviation",time:"25m ago",mcc:"Clothing",channel:"CNP",country:"US",device:"Known",velocity:"2 in 1hr",shap:[["Geo deviation (820mi)",60,"#EF4444","+0.18"],["Spending category shift",42,"#F97316","+0.12"],["Failed attempts (3)",30,"#FBBF24","+0.08"]]},
+  {id:"TXN-20472",amount:"$88.49",customer:"cust_6f2d4c",score:0.56,level:"med",signal:"Disposable email",time:"34m ago",mcc:"Software",channel:"CNP",country:"US",device:"Known",velocity:"1 in 1hr",shap:[["Email domain (disposable)",58,"#F97316","+0.16"],["Account age 1 day",38,"#FBBF24","+0.10"],["Amt vs avg (1.4×)",20,"#FBBF24","+0.05"]]},
+  {id:"TXN-20469",amount:"$52.00",customer:"cust_1a7f3b",score:0.51,level:"med",signal:"New account",time:"41m ago",mcc:"Grocery",channel:"In-person",country:"US",device:"Known",velocity:"1 in 1hr",shap:[["Account age 0 days",52,"#F97316","+0.14"],["Amt vs avg (1.8×)",30,"#FBBF24","+0.08"],["MCC: grocery",10,"#10B981","−0.03"]]},
+  {id:"TXN-20465",amount:"$31.25",customer:"cust_5e9c2a",score:0.47,level:"med",signal:"Phone risk score",time:"52m ago",mcc:"Food delivery",channel:"CNP",country:"US",device:"Known",velocity:"2 in 24hr",shap:[["Phone # (VoIP)",44,"#F97316","+0.12"],["Card # (new to merchant)",28,"#FBBF24","+0.07"],["Velocity (24hr) ok",15,"#10B981","−0.04"]]},
+];
+let selected=0;
+function renderRow(t,i){
+  const lvlClass=t.level==="high"?"risk-high":"risk-med";
+  const dotClass=t.level==="high"?"dot-high":"dot-med";
+  return`<tr class="${i===selected?"selected":""}" onclick="selectRow(${i})">
+    <td><span style="font-family:var(--font-mono);font-size:12px">${t.id}</span></td>
+    <td style="font-weight:500">${t.amount}</td>
+    <td><span style="font-size:12px">${t.customer}</span></td>
+    <td><span class="risk-pill ${lvlClass}"><span class="risk-chip-dot ${dotClass}"></span>${t.score}</span></td>
+    <td style="font-size:12px;color:var(--color-text-secondary)">${t.signal}</td>
+    <td style="font-size:12px;color:var(--color-text-secondary)">${t.time}</td>
+    <td><div class="action-btns">
+      <button class="btn-sm block" onclick="event.stopPropagation();doAction(${i},'block')">Block</button>
+      <button class="btn-sm approve" onclick="event.stopPropagation();doAction(${i},'approve')">Approve</button>
+    </div></td>
+  </tr>`;
+}
+function renderDetail(t){
+  const dp=document.getElementById("detail");
+  dp.innerHTML=`<div class="dp-title">${t.id}</div>
+  <div class="dp-sub">${t.amount} · ${t.mcc} · ${t.time}</div>
+  <div class="stats-row">
+    <div class="stat"><div class="stat-v" style="color:${t.level==="high"?"#EF4444":"#F59E0B"}">${t.score}</div><div class="stat-l">Risk score</div></div>
+    <div class="stat"><div class="stat-v">${t.velocity}</div><div class="stat-l">Velocity</div></div>
+    <div class="stat"><div class="stat-v">${t.device==="First-time"?"New":"Known"}</div><div class="stat-l">Device</div></div>
+  </div>
+  <div style="font-size:11px;font-weight:500;color:var(--color-text-secondary);text-transform:uppercase;letter-spacing:0.06em">Transaction details</div>
+  ${[["Channel",t.channel],["Country",t.country],["MCC",t.mcc],["Customer",t.customer]].map(([k,v])=>`<div class="dp-row"><span class="dp-key">${k}</span><span class="dp-val">${v}</span></div>`).join("")}
+  <div style="font-size:11px;font-weight:500;color:var(--color-text-secondary);text-transform:uppercase;letter-spacing:0.06em;margin-top:4px">SHAP top factors</div>
+  <div class="shap-mini">${t.shap.map(([l,w,c,v])=>`<div class="shap-r"><span class="shap-l">${l}</span><div style="width:80px;background:var(--color-background-secondary);border-radius:3px;height:7px"><div class="shap-b" style="width:${w}%;background:${c}"></div></div><span class="shap-n" style="font-size:11px;color:var(--color-text-secondary)">${v}</span></div>`).join("")}</div>
+  <div style="display:flex;gap:6px;margin-top:4px">
+    <button class="btn-sm block" style="flex:1;padding:8px" onclick="doAction(${txns.indexOf(t)},'block')"><i class="ti ti-ban" aria-hidden="true"></i> Block</button>
+    <button class="btn-sm approve" style="flex:1;padding:8px" onclick="doAction(${txns.indexOf(t)},'approve')"><i class="ti ti-check" aria-hidden="true"></i> Approve</button>
+  </div>
+  <div style="font-size:10px;color:var(--color-text-secondary);line-height:1.5">Decision logged to fraud_labels table for model retraining.</div>`;
+}
+function selectRow(i){selected=i;document.getElementById("queue-body").innerHTML=txns.map((t,j)=>renderRow(t,j)).join("");renderDetail(txns[i]);}
+function doAction(i,action){alert(`Transaction ${txns[i].id} ${action==="block"?"blocked":"approved"}.\nLabel written to fraud_labels.\nRetraining trigger checked.`);selectRow(i);}
+document.getElementById("queue-body").innerHTML=txns.map((t,i)=>renderRow(t,i)).join("");
+renderDetail(txns[0]);
+</script>

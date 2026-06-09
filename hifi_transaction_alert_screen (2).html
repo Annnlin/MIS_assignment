@@ -1,0 +1,145 @@
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--font-sans)}
+.app{display:flex;height:600px;background:var(--color-background-tertiary);border-radius:var(--border-radius-lg);overflow:hidden;border:0.5px solid var(--color-border-tertiary)}
+.sidebar{width:200px;background:var(--color-background-primary);border-right:0.5px solid var(--color-border-tertiary);display:flex;flex-direction:column;flex-shrink:0}
+.logo{padding:16px;font-size:13px;font-weight:500;color:var(--color-text-primary);border-bottom:0.5px solid var(--color-border-tertiary);display:flex;align-items:center;gap:8px}
+.logo-dot{width:8px;height:8px;border-radius:50%;background:#1B6CA8}
+.nav-item{display:flex;align-items:center;gap:10px;padding:10px 16px;font-size:13px;color:var(--color-text-secondary);cursor:pointer;border-left:2px solid transparent}
+.nav-item.active{color:#1B6CA8;border-left:2px solid #1B6CA8;background:var(--color-background-secondary)}
+.nav-item i{font-size:16px}
+.badge{background:#EF4444;color:#fff;font-size:10px;padding:1px 6px;border-radius:8px;margin-left:auto}
+.main{flex:1;overflow-y:auto;padding:20px;display:flex;flex-direction:column;gap:16px}
+.topbar{display:flex;align-items:center;gap:12px;margin-bottom:4px}
+.back{font-size:12px;color:var(--color-text-secondary);cursor:pointer;display:flex;align-items:center;gap:4px}
+.page-title{font-size:16px;font-weight:500;color:var(--color-text-primary)}
+.tag{font-size:11px;padding:2px 8px;border-radius:4px;font-weight:500}
+.tag-red{background:#FEE2E2;color:#991B1B}
+.tag-amber{background:#FEF3C7;color:#92400E}
+.tag-green{background:#D1FAE5;color:#065F46}
+.card{background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);padding:16px}
+.row{display:flex;gap:12px}
+.col{flex:1}
+.label{font-size:11px;color:var(--color-text-secondary);margin-bottom:4px}
+.value{font-size:14px;color:var(--color-text-primary);font-weight:500}
+.score-ring{width:80px;height:80px;position:relative;flex-shrink:0}
+.score-num{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.score-num span:first-child{font-size:22px;font-weight:500;color:#EF4444}
+.score-num span:last-child{font-size:9px;color:var(--color-text-secondary)}
+.shap-bar-container{display:flex;flex-direction:column;gap:8px;margin-top:4px}
+.shap-row{display:flex;align-items:center;gap:8px;font-size:12px}
+.shap-label{width:140px;color:var(--color-text-primary);flex-shrink:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.shap-bar-wrap{flex:1;background:var(--color-background-secondary);border-radius:3px;height:10px;overflow:hidden}
+.shap-bar{height:10px;border-radius:3px}
+.shap-val{width:38px;text-align:right;color:var(--color-text-secondary);flex-shrink:0}
+.actions{display:flex;gap:10px;margin-top:4px}
+.btn{padding:9px 18px;border-radius:var(--border-radius-md);font-size:13px;font-weight:500;cursor:pointer;border:none;display:flex;align-items:center;gap:6px}
+.btn-block{background:#EF4444;color:#fff;flex:1;justify-content:center}
+.btn-approve{background:#10B981;color:#fff;flex:1;justify-content:center}
+.btn-queue{background:var(--color-background-secondary);color:var(--color-text-primary);border:0.5px solid var(--color-border-tertiary);flex:1;justify-content:center}
+.section-title{font-size:12px;font-weight:500;color:var(--color-text-secondary);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:10px}
+.detail-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.plain-exp{background:var(--color-background-secondary);border-radius:var(--border-radius-md);padding:12px;font-size:12px;color:var(--color-text-primary);line-height:1.6;border-left:3px solid #EF4444}
+.meta{font-size:11px;color:var(--color-text-secondary)}
+</style>
+<div class="app" role="main" aria-label="Transaction alert screen mockup">
+<div class="sidebar">
+  <div class="logo"><div class="logo-dot"></div>FraudGuard SME</div>
+  <div class="nav-item"><i class="ti ti-dashboard" aria-hidden="true"></i>Dashboard</div>
+  <div class="nav-item active"><i class="ti ti-bell" aria-hidden="true"></i>Alerts<span class="badge">3</span></div>
+  <div class="nav-item"><i class="ti ti-list" aria-hidden="true"></i>Review Queue</div>
+  <div class="nav-item"><i class="ti ti-chart-bar" aria-hidden="true"></i>Analytics</div>
+  <div class="nav-item"><i class="ti ti-settings" aria-hidden="true"></i>Thresholds</div>
+  <div style="flex:1"></div>
+  <div class="nav-item"><i class="ti ti-user" aria-hidden="true"></i>Account</div>
+</div>
+<div class="main">
+  <div class="topbar">
+    <span class="back"><i class="ti ti-arrow-left" style="font-size:13px" aria-hidden="true"></i> Alerts</span>
+    <span style="color:var(--color-text-secondary);font-size:12px">/</span>
+    <span class="page-title">Transaction #TXN-20480</span>
+    <span class="tag tag-red">Auto-flagged</span>
+    <span style="margin-left:auto" class="meta">Scored 2 min ago · Model v2.4.1</span>
+  </div>
+
+  <div class="card">
+    <div class="row" style="align-items:flex-start;gap:16px">
+      <div>
+        <svg width="80" height="80" viewBox="0 0 80 80" aria-hidden="true">
+          <circle cx="40" cy="40" r="34" fill="none" stroke="var(--color-border-tertiary)" stroke-width="7"/>
+          <circle cx="40" cy="40" r="34" fill="none" stroke="#EF4444" stroke-width="7" stroke-dasharray="184 213" stroke-linecap="round" transform="rotate(-90 40 40)"/>
+        </svg>
+        <div class="score-num" style="position:relative;top:-76px;left:0">
+          <span>0.87</span><span>risk score</span>
+        </div>
+      </div>
+      <div style="flex:1;padding-top:4px">
+        <div class="row" style="gap:20px;flex-wrap:wrap">
+          <div><div class="label">Amount</div><div class="value">$1,247.00</div></div>
+          <div><div class="label">Customer</div><div class="value">cust_7f3a2b</div></div>
+          <div><div class="label">Merchant</div><div class="value">Electronics Pro</div></div>
+          <div><div class="label">Channel</div><div class="value">Card-not-present</div></div>
+          <div><div class="label">MCC</div><div class="value">5732 · Electronics</div></div>
+          <div><div class="label">Currency</div><div class="value">USD</div></div>
+        </div>
+        <div class="row" style="margin-top:10px;gap:20px">
+          <div><div class="label">IP Country</div><div class="value" style="color:#EF4444">NG · Nigeria</div></div>
+          <div><div class="label">Card Country</div><div class="value">US</div></div>
+          <div><div class="label">Device</div><div class="value" style="color:#EF4444">First-time device</div></div>
+          <div><div class="label">IP Reputation</div><div class="value" style="color:#EF4444">Known VPN</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="section-title">Why was this flagged? — top SHAP contributors</div>
+    <div class="plain-exp">
+      This transaction was flagged primarily because the <strong>device fingerprint has not been seen before</strong>, the <strong>IP address is associated with a known VPN exit node</strong>, and the <strong>transaction amount is 3.2× above this customer's historical average</strong>. The card-issuing country (US) also mismatches the IP geolocation country (Nigeria).
+    </div>
+    <div class="shap-bar-container" style="margin-top:12px">
+      <div class="shap-row">
+        <span class="shap-label">Device fingerprint (new)</span>
+        <div class="shap-bar-wrap"><div class="shap-bar" style="width:88%;background:#EF4444"></div></div>
+        <span class="shap-val" style="color:#EF4444">+0.31</span>
+      </div>
+      <div class="shap-row">
+        <span class="shap-label">IP reputation (VPN)</span>
+        <div class="shap-bar-wrap"><div class="shap-bar" style="width:72%;background:#EF4444"></div></div>
+        <span class="shap-val" style="color:#EF4444">+0.25</span>
+      </div>
+      <div class="shap-row">
+        <span class="shap-label">Amount vs. customer avg</span>
+        <div class="shap-bar-wrap"><div class="shap-bar" style="width:60%;background:#F97316"></div></div>
+        <span class="shap-val" style="color:#F97316">+0.18</span>
+      </div>
+      <div class="shap-row">
+        <span class="shap-label">IP / card country mismatch</span>
+        <div class="shap-bar-wrap"><div class="shap-bar" style="width:42%;background:#F97316"></div></div>
+        <span class="shap-val" style="color:#F97316">+0.12</span>
+      </div>
+      <div class="shap-row">
+        <span class="shap-label">Transaction velocity (1hr)</span>
+        <div class="shap-bar-wrap"><div class="shap-bar" style="width:28%;background:#FBBF24"></div></div>
+        <span class="shap-val" style="color:#92400E">+0.07</span>
+      </div>
+      <div class="shap-row">
+        <span class="shap-label">Account age (days)</span>
+        <div class="shap-bar-wrap"><div class="shap-bar" style="width:18%;background:#10B981"></div></div>
+        <span class="shap-val" style="color:#065F46">−0.06</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="section-title">Decision</div>
+    <div class="actions">
+      <button class="btn btn-block" onclick="alert('Transaction blocked. Label written to fraud_labels for retraining.')"><i class="ti ti-ban" aria-hidden="true"></i>Block transaction</button>
+      <button class="btn btn-queue" onclick="alert('Moved to review queue for manual follow-up.')"><i class="ti ti-clock" aria-hidden="true"></i>Move to queue</button>
+      <button class="btn btn-approve" onclick="alert('Transaction approved. Label written to fraud_labels.')"><i class="ti ti-check" aria-hidden="true"></i>Approve</button>
+    </div>
+    <div class="meta" style="margin-top:10px">Decision logged to audit trail · SHAP values stored in explainability_log · Label feeds next retraining cycle</div>
+  </div>
+</div>
+</div>
